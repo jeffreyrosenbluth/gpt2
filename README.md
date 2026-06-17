@@ -10,6 +10,10 @@
 
 ---
 
+**This fork:** modernized for current PyTorch and managed with [`uv`](https://docs.astral.sh/uv/) (no pip). For loading pretrained GPT-2 weights and fine-tuning — on a free [molab](https://docs.marimo.io/guides/molab/) GPU notebook or a standalone cloud GPU box — see **[FINETUNING.md](FINETUNING.md)**. TL;DR: `uv sync` then `uv run python train.py config/finetune_shakespeare.py`.
+
+---
+
 The simplest, fastest repository for training/finetuning medium-sized GPTs. It is a rewrite of [minGPT](https://github.com/karpathy/minGPT) that prioritizes teeth over education. Still under active development, but currently the file `train.py` reproduces GPT-2 (124M) on OpenWebText, running on a single 8XA100 40GB node in about 4 days of training. The code itself is plain and readable: `train.py` is a ~300-line boilerplate training loop and `model.py` a ~300-line GPT model definition, which can optionally load the GPT-2 weights from OpenAI. That's it.
 
 ![repro124m](assets/gpt2_124M_loss.png)
